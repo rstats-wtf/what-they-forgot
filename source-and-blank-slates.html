@@ -337,7 +337,7 @@ ga('send', {
 <p>Why are individual servers disposable in cloud computing? Because they can be destroyed and replaced at any time and you generally have lots of them. Their creation is automated and the result of the work that they do is recorded in a file or other persistent data store.</p>
 <p>I recommend you cultivate a workflow in which you treat R processes (a.k.a. “sessions”) like livestock. Any individual R process and the associated workspace is disposable. Why might this be unappealing? This sounds terrible if your workspace is a pet, i.e.&nbsp;it holds precious objects and you aren’t 100% sure you can reproduce them. This fear is worth designing away, because attachment to your workspace indicates you have a non-reproducible workflow. This is guaranteed to lead to heartache.</p>
 <p>Everything that really matters should be achieved through code that you save.</p>
-<div class="cell">
+<div class="cell" data-original.code="knitr::include_graphics(&quot;img/if-you-liked-it-you-should-have-saved-the-source-for-it.jpg&quot;)">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -370,7 +370,7 @@ ga('send', {
 <ul>
 <li>In RStudio, set this via <em>Tools &gt; Global Options</em>.</li>
 </ul>
-<div class="cell">
+<div class="cell" data-original.code="knitr::include_graphics(&quot;img/rstudio-workspace.png&quot;)">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -413,7 +413,7 @@ ga('send', {
 <section id="sec-rm-list-ls" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="sec-rm-list-ls"><span class="header-section-number">2.5</span> What’s wrong with <code>rm(list = ls())</code>?</h2>
 <p>It’s fairly common to see data analysis scripts that begin with this object-nuking command:</p>
-<div class="cell">
+<div class="cell" data-original.code="rm(list = ls())">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>This is highly suggestive of a non-reproducible workflow.</p>

@@ -356,7 +356,7 @@ ga('send', {
 <p>In R this gives you each call that lead up to the error, which can be very useful for determining what lead to the error.</p>
 <p>You can use <code>traceback()</code> in two different ways, either by calling it immediately after the error has occurred.</p>
 <!-- knitr messes with the tracebacks, so we just do this manually :| -->
-<div class="cell">
+<div class="cell" data-original.code="[&quot;f <- function(x) x + 1&quot;,&quot;g <- function(x) f(x)&quot;,&quot;g(&quot;a&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">f</span>(x)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">g</span>(<span class="st">"a"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -366,7 +366,7 @@ ga('send', {
 <pre><code>#&gt; 2: f(x) at #1
 #&gt; 1: g("a")</code></pre>
 <p>Or by using <code>traceback()</code> as an error handler, which will call it immediately on any error. (You could even put this in your <a href="r-startup.html#rprofile"><code>.Rprofile</code></a>)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;options(error = traceback)&quot;,&quot;g(&quot;a&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">error =</span> traceback)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">g</span>(<span class="st">"a"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -451,7 +451,7 @@ Note
 <p><code>trace()</code> is a more flexible version of <code>debug()</code> that not only lets you start a debugger at the start of a function, it lets you insert <em>any</em> code at <em>any</em> location in a function. The downside to this power and flexibility is that <code>trace()</code> is comparatively harder to use than <code>debug()</code>.</p>
 <p>If called with no additional arguments <code>trace()</code> simply prints a message when the function is entered.</p>
 <p>If called with a function as the second argument this inserts the function at the start of the function. <code>trace(fun, browser)</code> is functionally equivalent to <code>debug(fun)</code>. <code>browser()</code> or <code>recover()</code> are generally the most useful functions to use, but this could actually be any R function or even regular R expressions. This is often useful to open the debugger only when a certain condition is met.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;trace(print, quote(if (is.numeric(x) &amp;&amp; x >= 3) cat(&quot;hi\n&quot;)), print = FALSE)&quot;,&quot;print(1)&quot;,&quot;print(3)&quot;,&quot;&quot;,&quot;# Use untrace to remove the tracing code&quot;,&quot;untrace(print)&quot;]">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">trace</span>(print, <span class="fu">quote</span>(<span class="cf">if</span> (<span class="fu">is.numeric</span>(x) <span class="sc">&amp;&amp;</span> x <span class="sc">&gt;=</span> <span class="dv">3</span>) <span class="fu">cat</span>(<span class="st">"hi</span><span class="sc">\n</span><span class="st">"</span>)), <span class="at">print =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Tracing function "print" in package "base"</code></pre>

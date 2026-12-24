@@ -330,7 +330,7 @@ ga('send', {
 <li>Whenever you work on this project, launch the R process from the project’s top-level directory. If you launch R from the shell, <code>cd</code> to the correct folder first.</li>
 </ul>
 <p>To continue our example, start R in the <code>foofy</code> directory, wherever that may be. Now the code looks like so:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(ggplot2)&quot;,&quot;library(here)&quot;,&quot;&quot;,&quot;df <- read.delim(here(&quot;data&quot;, &quot;raw_foofy_data.csv&quot;))&quot;,&quot;p <- ggplot(df, aes(x, y)) + geom_point()&quot;,&quot;ggsave(here(&quot;figs&quot;, &quot;foofy_scatterplot.png&quot;))&quot;]">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>

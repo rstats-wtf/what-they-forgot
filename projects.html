@@ -339,7 +339,7 @@ ga('send', {
 <section id="sec-setwd" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-setwd"><span class="header-section-number">3.1</span> We need to talk about <code>setwd("path/that/only/works/on/my/machine")</code></h2>
 <p>A common response to the working directory problem is to set the working directory at the beginning of each script via <code>setwd()</code>. At the start of <a href="http://stat545.com">STAT 545</a>, we see a lot of student code that looks like this:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(ggplot2)&quot;,&quot;setwd(&quot;/Users/jenny/cuddly_broccoli/verbose_funicular/foofy/data&quot;)&quot;,&quot;df <- read.delim(&quot;raw_foofy_data.csv&quot;)&quot;,&quot;p <- ggplot(df, aes(x, y)) + geom_point()&quot;,&quot;ggsave(&quot;../figs/foofy_scatterplot.png&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"/Users/jenny/cuddly_broccoli/verbose_funicular/foofy/data"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"raw_foofy_data.csv"</span>)</span>
@@ -352,7 +352,7 @@ ga('send', {
 <ul>
 <li><p>Only use <code>setwd()</code> at the very start of a file, i.e.&nbsp;in an obvious and predictable place. If someone has to hand-edit all of these, make it easy for them.</p></li>
 <li><p>Always set working directory to the same thing, namely to the top-level of the project (not a subdirectory). Always build subsequent paths relative to that. Here’s how that looks in the previous example:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;setwd(&quot;/Users/jenny/cuddly_broccoli/verbose_funicular/foofy&quot;)&quot;,&quot;&quot;,&quot;library(ggplot2)&quot;,&quot;df <- read.delim(&quot;data/raw_foofy_data.csv&quot;)&quot;,&quot;p <- ggplot(df, aes(x, y)) + geom_point()&quot;,&quot;ggsave(&quot;figs/foofy_scatterplot.png&quot;)&quot;]">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"/Users/jenny/cuddly_broccoli/verbose_funicular/foofy"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
@@ -428,7 +428,7 @@ ga('send', {
 <p>Double-click on a <code>.Rproj</code> file to open a fresh instance of RStudio, with the working directory and file browser pointed at the project folder.</p>
 <p>Once RStudio is running, you can open an existing Project, switch to another Project, launch a second instance of RStudio in a new or existing Project, and much more, via various menus and keyboard shortcuts (more below).</p>
 <p>Here’s a screenshot of the Mac OS app switcher invoked via Command+Tab, showing multiple simultaneous instances of RStudio.</p>
-<div class="cell">
+<div class="cell" data-original.code="knitr::include_graphics(&quot;img/multiple-rstudio-projects.png&quot;)">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -443,7 +443,7 @@ ga('send', {
 <p>Once you decide “I want to do some work in Project K”, there are various ways to accelerate the startup process. I’ll review a few going from general and low-tech to more specific.</p>
 <p><strong>Have a dedicated folder for your Projects.</strong> I keep the vast majority of my R work in RStudio Projects in the folder <code>~/rrr/</code>. What I call this folder and where I keep it is not important. The main point is if you have One Main Place for Projects, then you can go there in Finder or File Explorer and drill down to the <code>.Rproj</code> file needed to launch any specific project. You can make the One Main Place more accessible to yourself by putting it in the Finder’s Sidebar (macOS) or in the Navigation Pane (Windows).</p>
 <p><strong>RStudio knows about recently used Projects.</strong> Once you are in RStudio, there are several ways to access other Projects you’ve recently worked in. In the upper right corner is a drop-down menu with various Project- and session-related goodies in it.</p>
-<div class="cell">
+<div class="cell" data-original.code="knitr::include_graphics(&quot;img/rstudio-project-switching.png&quot;)">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -455,7 +455,7 @@ ga('send', {
 <p>Use the “arrow and paper” icon to open a Project in a separate RStudio instance, while also leaving the Project you’re launching it from open. Click on a Project’s name to switch the current RStudio instance from one Project to another. The <em>File</em> menu also offers ways to switch project or open new, additional instances.</p>
 <p><strong>Find and Launch Projects with Alfred.</strong> This is a highly specific app recommendation that only works on macOS, but I’m sure other tools have a similar capability on macOS and Windows. I use <a href="https://www.alfredapp.com">Alfred</a>, which is a macOS application launcher and general productivity booster, based on a recommendation from Hadley Wickham.</p>
 <p>You will set an Alfred hotkey (I use Option + Space), similar to macOS Spotlight. The hotkey calls up a search window, where you can summon apps or files. I’ve configured Alfred to search preferentially for <code>.Rproj</code> files here, making it extremely easy to find and launch RStudio Projects. Here’s what happens when I type “tidy”:</p>
-<div class="cell">
+<div class="cell" data-original.code="knitr::include_graphics(&quot;img/alfred-tidy.png&quot;)">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
